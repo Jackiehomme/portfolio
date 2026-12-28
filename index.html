@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Abdul Razak portfolio</title>
+<title>Abdul Razak, full stack developer and control engineer</title>
+<meta name="description" content="Full stack developer and control engineer in Kuala Lumpur, building and supporting software for industrial welding sites. Career, projects and skills.">
+<meta name="theme-color" content="#5b0b10">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Abdul Razak, full stack developer and control engineer">
+<meta property="og:description" content="Scroll along a pipeline, weld a joint and play with 3D versions of my projects.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%235b0b10'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23ffd3c4' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <meta name="claude:search" content="An interactive 3D portfolio website for a full stack developer and control engineer. Visitors scroll along a pipeline in a red desert, weld a pipe joint, and play with 3D versions of personal projects: a Rubik's cube, a quote display, wedding rings, a birthday cake and a perfume bottle. Also a personal site, CV or resume page.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@800&family=Saira:wght@400;500;600&display=swap">
 <style>
@@ -11,7 +18,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:0;background:var(--red)}
 body{margin:0;color:var(--ink);font:400 17px/1.55 Saira,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 68% 62%,#e2472b 0 24%,transparent 24.2%),linear-gradient(#a31b12 60%,#5b0b10 60%)}
+#gl{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:radial-gradient(circle at 68% 62%,#e2472b 0 24%,transparent 24.2%),linear-gradient(#a31b12 60%,#5b0b10 60%)}
 h1,h2,h3{font-family:"Big Shoulders Stencil Display","Arial Narrow",Impact,sans-serif;font-weight:800;line-height:1;margin:0;text-wrap:balance}
 h1{font-size:clamp(46px,7.1vw,104px);line-height:.95}
 h2{font-size:clamp(38px,4.6vw,60px)}
@@ -19,11 +26,13 @@ p{margin:14px 0 0;max-width:60ch}
 a{color:inherit}
 .g{padding-left:max(5vw,18px);padding-right:max(5vw,18px)}
 nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:4px 18px;height:60px;background:#5b0b10}
-nav a{text-decoration:none;font-weight:500;padding:10px 0}
+nav a{text-decoration:none;font-weight:500;padding:11px 0}
+nav a[aria-current]{box-shadow:inset 0 -3px var(--blush)}
 nav a:hover{text-decoration:underline;text-underline-offset:5px}
 nav div{display:flex;gap:clamp(14px,2.4vw,32px)}
 nav>a{font:800 24px/1 "Big Shoulders Stencil Display","Arial Narrow",sans-serif}
 .s{position:relative;min-height:100vh;min-height:100svh;padding-top:clamp(74px,11vh,120px);padding-bottom:40px;touch-action:pan-y;cursor:grab}
+#top{min-height:max(100svh,660px)}
 .s.drag{cursor:grabbing}
 .t{cursor:auto;width:fit-content;max-width:100%}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
@@ -64,15 +73,23 @@ input{font:400 17px Saira,"Segoe UI",sans-serif;width:100%;height:48px;margin-to
 #contact{display:flex;flex-direction:column;justify-content:center}
 #contact h2{font-size:clamp(46px,7vw,96px)}
 footer{position:absolute;bottom:22px;font-size:14px;color:var(--soft)}
-@media(max-width:860px){
+@media(max-width:860px) and (max-aspect-ratio:6/5){
  .p{align-items:flex-start;min-height:max(125svh,900px)}
  body{font-size:16px}
 }
 @media(max-width:560px){
- nav>a{display:none}nav div{width:100%;justify-content:space-between}nav a{font-size:15px}
+ nav>a{display:none}nav div{width:100%;justify-content:space-between}nav a{font-size:clamp(13px,3.9vw,15px)}nav div{gap:8px}
  .sk{grid-template-columns:minmax(0,1fr)}
+ .lang h3{font-size:clamp(20px,6.6vw,34px)}.lang div{padding-right:6px}
  .job{min-height:125svh}
-
+ .b,button{font-size:15px;min-height:44px;padding:0 15px}
+ .keys{gap:8px}.keys button,.sw{width:44px;padding:0}
+ .row{margin-top:14px;gap:8px}
+}
+/* Phones, upright or sideways: keep text readable over the 3D scene */
+@media(max-width:860px) and (max-aspect-ratio:6/5),(max-height:500px){
+ .t{background:#4a0910c7;padding:14px;margin:0 -14px;border-radius:8px;max-width:calc(100% + 28px)}
+ .p .t{width:min(498px,calc(100% + 28px))}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
@@ -121,7 +138,7 @@ footer{position:absolute;bottom:22px;font-size:14px;color:var(--soft)}
  <p class="yr">2025, robotics</p><h2>Rubik’s cube robot</h2>
  <p>An Android app reads the cube through the camera and works out a solution. It sends each move over Wi-Fi to an ESP32, which turns the faces with stepper motors and servos, then confirms before the next one.</p>
  <p class="tech">Java, C, FreeRTOS, ESP32, TCP sockets</p>
- <div class="row keys" id="faces" aria-label="Turn a face"></div>
+ <div class="row keys" id="faces" role="group" aria-label="Turn a face"></div>
  <div class="row"><button id="scr">Scramble</button><button id="sol">Solve</button><a class="b o" href="https://github.com/Jackiehomme/Rubiks-Solver">App code</a><a class="b o" href="https://github.com/Jackiehomme/ESP-Rubiks-Solver">ESP32 code</a></div>
  <p class="tech" id="cst" role="status">Drag to spin it. This one solves by rewinding your moves.</p>
 </div></section>
@@ -130,7 +147,7 @@ footer{position:absolute;bottom:22px;font-size:14px;color:var(--soft)}
  <p>A small desk screen that shows a quote I change from my phone, wherever I am. The ESP32 checks GitHub every two minutes, and also shows the time and weather. Wi-Fi is set up from a phone or with the five buttons.</p>
  <p class="tech">C++, PlatformIO, ESP32, 1.8-inch TFT, installable web app</p>
  <label for="q">Write a quote on the screen</label><input id="q" maxlength="90" value="Hope the best for you" autocomplete="off">
- <div class="row" id="sws" aria-label="Screen colour"></div>
+ <div class="row" id="sws" role="group" aria-label="Screen colour"></div>
  <div class="row"><a class="b o" href="https://github.com/Jackiehomme/daily-quote">Phone app code</a></div>
 </div></section>
 <section class="s g p" data-cam="rings"><div class="t">
@@ -167,7 +184,8 @@ footer{position:absolute;bottom:22px;font-size:14px;color:var(--soft)}
  <div class="row"><a class="b" href="https://www.linkedin.com/in/bin-abdul-manaf-abdul-razak-986761252/">Message me on LinkedIn</a><a class="b o" href="https://github.com/Jackiehomme">github.com/Jackiehomme</a></div>
 </div><footer>Abdul Razak Bin Abdul Manaf, 2026</footer></section>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="vendor/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"><\/script>')</script>
 <script>
 {
 const $=i=>document.getElementById(i), T=window.THREE, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -175,8 +193,13 @@ const FACES={U:['y',1,-1],D:['y',-1,1],L:['x',-1,1],R:['x',1,-1],F:['z',1,-1],B:
 const SW=[['Plum','#1a1a2e','#6a1b9a'],['Sea','#06324a','#0f8fa8'],['Sunset','#7a1230','#ff7a3c'],['Forest','#0c2b1c','#2f8f56']];
 $('faces').innerHTML=Object.keys(FACES).map(f=>`<button class="o" data-f="${f}" aria-label="Turn face ${f}">${f}</button>`).join('');
 $('sws').innerHTML=SW.map((s,i)=>`<button class="sw" data-i="${i}" aria-pressed="${!i}" aria-label="${s[0]}" style="background:linear-gradient(${s[1]},${s[2]})"></button>`).join('');
+const touch=matchMedia('(hover: none) and (pointer: coarse)').matches;
+// Highlight the current part of the page in the menu
+{const links=[...document.querySelectorAll('nav div a')],marks=links.map(a=>document.querySelector(a.hash));
+ const mark=()=>{let k=-1;marks.forEach((m,i)=>{if(m.getBoundingClientRect().top<innerHeight*.5)k=i});links.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+ addEventListener('scroll',mark,{passive:true});mark()}
 let R=null;
-try{ R=new T.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'}) }catch(e){ $('hud').hidden=true; $('cst').textContent='3D needs WebGL, which this browser has turned off.' }
+try{ R=new T.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'}) }catch(e){ $('hud').hidden=true; $('cst').textContent=T?'3D needs WebGL, which this browser has turned off.':'The 3D scene could not load. Check your connection and reload.' }
 if(R) world();
 
 function world(){
@@ -193,7 +216,9 @@ const flat=(c,o={})=>new T.MeshBasicMaterial({color:c,toneMapped:false,...o});
 {const e=new T.Scene();e.background=new T.Color('#4a0b0c');const b=new T.BoxGeometry(1,1,1);
  for(const [c,k,x,y,z,sx,sy,sz] of [['#fff1e6',9,0,9,2,12,.2,4],['#ff7a4d',5,9,2,4,.2,5,8],['#ffffff',7,-8,4,6,.2,6,3],['#ff3b1f',2.5,0,-7,0,20,.2,20],['#ffd9c8',4,2,3,11,9,1.2,.2]]){
   const m=new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k)});add(e,b,m,x,y,z).scale.set(sx,sy,sz)}
- scene.environment=new T.PMREMGenerator(R).fromScene(e,.03).texture}
+ const light=()=>{scene.environment=new T.PMREMGenerator(R).fromScene(e,.03).texture};light();
+ // Phones drop the 3D context when the browser is in the background
+ $('gl').addEventListener('webglcontextrestored',()=>{light();dirty=2})}
 scene.add(new T.HemisphereLight('#ffd9c8','#6d0f0e',.55));
 const sunL=new T.DirectionalLight('#ffe6d6',1.7);scene.add(sunL,sunL.target);
 const arcL=new T.PointLight('#bfeaff',0,16,1.8);scene.add(arcL);
@@ -241,12 +266,12 @@ const endX=(JN-1)*GAP+7.45;tube(r,r,1,steel,endX+.5);tube(r-.2,r-.2,8,new T.Mesh
 blob(33,130,7);
 
 // Weld beads
-const H=150,bg=new T.SphereGeometry(1,10,8),M=new T.Matrix4(),Q=new T.Quaternion(),X=V(1,0,0),S=V(1,1,1),pos=V(0,0,0);
+const H=150,bg=touch?new T.SphereGeometry(1,7,5):new T.SphereGeometry(1,10,8),M=new T.Matrix4(),Q=new T.Quaternion(),X=V(1,0,0),S=V(1,1,1),pos=V(0,0,0);
 const cell=(mesh,i,x,a,s)=>{pos.set(x,Math.cos(a)*(r-.09+.07*s),Math.sin(a)*(r-.09+.07*s));Q.setFromAxisAngle(X,a);S.set(.17*s,.085*s,.055);M.compose(pos,Q,S);mesh.setMatrixAt(i,M)};
 const ang=(i)=>i<H?(i+.5)/H*Math.PI:-((i-H+.5)/H)*Math.PI;
 const beadM=std('#a79d99',.36,1),bead=new T.InstancedMesh(bg,beadM,H*2),hot=new T.InstancedMesh(bg,flat('#fff',{blending:T.AdditiveBlending,transparent:true,depthWrite:false}),H*2);
-const done=new T.InstancedMesh(bg,beadM,H*2*(JN-1));for(const m of [bead,hot,done]){m.frustumCulled=false;scene.add(m)}
-for(let j=1;j<JN;j++)for(let i=0;i<H*2;i++)cell(done,(j-1)*H*2+i,j*GAP,ang(i),1.15);
+const done=Array.from({length:JN-1},()=>new T.InstancedMesh(bg,beadM,H*2));for(const m of [bead,hot,...done]){m.frustumCulled=false;scene.add(m)}
+for(let j=1;j<JN;j++)for(let i=0;i<H*2;i++)cell(done[j-1],i,j*GAP,ang(i),1.15);
 const heat=new Float32Array(H*2),PASS=[['Root pass',.55],['Fill pass',.85],['Cap pass',1.15]];let pass=0,prog=.16,hold=0,boost=0;
 const rings=[];for(let j=1;j<JN;j++){const g=new T.TorusGeometry(r+.02,.085,10,128);g.rotateY(Math.PI/2);rings.push(add(scene,g,flat('#ff8a3c',{transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false}),j*GAP))}
 // Two welding heads on a guide band
@@ -297,7 +322,7 @@ function stepCube(dt){
   if(turn.p>=1){pivot.updateMatrixWorld();turn.c.forEach(c=>{cube.attach(c);c.position.round();c.scale.setScalar(1)});if(!turn.u){const h=hist[hist.length-1];h&&h.f===turn.f&&h.d===-turn.d?hist.pop():hist.push({f:turn.f,d:turn.d})}else if(!queue.length)say('Solved.');turn=null}}}
 $('faces').onclick=e=>{const f=e.target.dataset.f;if(f){move(f);say('Turned '+f+'.')}};
 $('scr').onclick=()=>{if(queue.length)return;scramble(16);say('Scrambling, 16 moves.')};
-$('sol').onclick=()=>{if(queue.length||turn)return;if(!hist.length)return say('Already solved. Scramble it first.');say('Solving in '+hist.length+' moves.');hist.reverse().forEach(h=>move(h.f,-h.d,1,5));hist=[]};
+$('sol').onclick=()=>{if(queue.length||turn)return say('Still turning, try again in a moment.');if(!hist.length)return say('Already solved. Scramble it first.');say('Solving in '+hist.length+' moves.');hist.reverse().forEach(h=>move(h.f,-h.d,1,5));hist=[]};
 scramble(12);
 
 // ESP32 quote display
@@ -368,25 +393,32 @@ for(let j=1;j<JN;j++)K['j'+j]=[V(j*GAP-1.4+(j%2)*3,2.1,13.5),V(j*GAP+1.6,.1,0),[
 ['cube','tft','rings','cake','scent'].forEach((n,i)=>K[n]=[V(PX(i)-1.2,1.7,10.4),V(PX(i),-.25,0),['#8f1620','#7d1124','#98181a','#a8231c','#7d1124'][i],'side']);
 K.end=[V(EX,.4,2),V(EX,.4,-20),'#5b0b10','side'];
 const secs=[...document.querySelectorAll('[data-cam]')].map(e=>({e,k:K[e.dataset.cam],n:e.dataset.cam,c:new T.Color(K[e.dataset.cam][2])}));
-let W,Hh,wide,dirty=2;
-function size(){W=innerWidth;Hh=innerHeight;wide=W>860;R.setPixelRatio(Math.min(devicePixelRatio,W<700?1.5:1.75));R.setSize(W,Hh,false);cam.aspect=W/Hh;pm.uniforms.h.value=Hh*R.getPixelRatio()*1.6;for(const s of secs){const b=s.e.getBoundingClientRect();s.y=b.top+scrollY+Math.min(b.height,Hh*1.2)/2;}dirty=2}
+let W=0,Hh=0,wide,dirty=2,skip=[0,0],pr=Math.min(devicePixelRatio,innerWidth<700?1.5:1.75),slow=0,seen=0;
+function draw(){R.setPixelRatio(pr);R.setSize(W,Hh,false);pm.uniforms.h.value=Hh*R.getPixelRatio()*1.6}
+// Resizing clears the canvas, so on phones ignore the address bar and keyboard: only a new width (rotation) counts
+function size(){const w=innerWidth,gl=$('gl');
+ if(w!==W||!touch&&innerHeight!==Hh||innerHeight>Hh){gl.style.height='';const h=touch?Math.max(gl.clientHeight,innerHeight):innerHeight;gl.style.height=h+'px';W=w;Hh=h;wide=W>860||W/Hh>1.2;cam.aspect=W/Hh;draw()}
+ for(const s of secs){const b=s.e.getBoundingClientRect();s.y=b.top+scrollY+Math.min(b.height,Hh*1.2)/2}
+ const k=$('skills').getBoundingClientRect();skip=[k.top+scrollY,k.bottom+scrollY];dirty=2}
+// Lower the resolution in steps if this device cannot keep up
+function pace(ms){if(still||ms>250)return;slow+=ms;if(++seen<50)return;if(slow/seen>24&&pr>1){pr=Math.max(1,pr-.25);draw()}slow=seen=0}
 addEventListener('resize',size);new ResizeObserver(size).observe(document.body);size();
 const cp=V(0,0,0),ct=V(0,0,0),tp=V(0,0,0),tt=V(0,0,0),off=[0,0],to=[0,0],mouse=[0,0],ms=[0,0];let cur=secs[0],first=true;
-const lay=(s,i)=>{const side=s.k[3]==='side'&&wide;return i?(side?0:s.n==='hero'?(wide?-.26:-.24):s.k[3]==='side'?-.31:wide?-.27:-.3):(side?-.21:0)};
+const lay=(s,i)=>{const side=s.k[3]==='side'&&wide;return i?(side?0:s.n==='hero'?(wide?-.26:-.24):s.k[3]==='side'?(s.n==='end'?-.31:-.35):wide?-.27:-.3):(side?-.21:0)};
 function aim(dt){const y=scrollY+Hh/2;let i=0;while(i<secs.length-2&&y>secs[i+1].y)i++;const a=secs[i],b=secs[i+1],u=ease(ease(clamp((y-a.y)/(b.y-a.y),0,1)));cur=u<.5?a:b;
  tp.lerpVectors(a.k[0],b.k[0],u);tt.lerpVectors(a.k[1],b.k[1],u);sky.lerpColors(a.c,b.c,u);
  for(const n of [0,1])to[n]=lay(a,n)*(1-u)+lay(b,n)*u;
- const zoom=a.n==='scent'&&b.n==='end'?1+(Math.max(1,.95/cam.aspect)-1)*(1-u):Math.max(1,(a.k[3]==='side'?(wide?1.02:1.02+.012*(b.k[3]==='side')):.95)/cam.aspect)*(wide||a.k[3]!=='side'?1:b.n==='end'?1.18-.18*u:1.18);tp.sub(tt).multiplyScalar(zoom).add(tt);
+ const zoom=a.n==='scent'&&b.n==='end'?1+(Math.max(1,.95/cam.aspect)-1)*(1-u):Math.max(1,(a.k[3]==='side'?(wide?1.02:1.2+.012*(b.k[3]==='side')):.95)/cam.aspect)*(wide||a.k[3]!=='side'?1:b.n==='end'?1.18-.18*u:1.18);tp.sub(tt).multiplyScalar(zoom).add(tt);
  const k=first||still?1:1-Math.exp(-dt*5);cp.lerp(tp,k);ct.lerp(tt,k);for(const n of [0,1]){off[n]+=(to[n]-off[n])*k;ms[n]+=(mouse[n]-ms[n])*(still?0:1-Math.exp(-dt*3))}first=false;
  cam.position.copy(cp);cam.position.x+=ms[0]*.7;cam.position.y=Math.max(-2.4,cam.position.y-ms[1]*.45);cam.lookAt(ct);
  cam.setViewOffset(W,Hh,off[0]*W,off[1]*Hh,W,Hh);
  sun.position.set(cp.x+14,4+cp.y,-100);sunL.position.set(cp.x-5,9,8);sunL.target.position.set(cp.x+1,0,0);
- sun.position.x=cp.x+(ct.x-cp.x)*8+(wide?(cur.k[3]==='side'?6:24):8);sun.position.y=wide?6:-1}
+ sun.position.x=cp.x+(ct.x-cp.x)*8+(wide?(cur.k[3]==='side'?6:24):8);sun.position.y=wide?6:-9}
 
 // Drag
 let dr=null;
 addEventListener('pointerdown',e=>{const s=e.target.closest?.('.s');if(!s||e.target.closest('.t,#hud,a,button,input'))return;dr={x:e.clientX,y:e.clientY,s};s.classList.add('drag')});
-addEventListener('pointermove',e=>{mouse[0]=e.clientX/W*2-1;mouse[1]=e.clientY/Hh*2-1;if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;dr.x=e.clientX;dr.y=e.clientY;dirty=2;
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse[0]=e.clientX/W*2-1;mouse[1]=e.clientY/Hh*2-1}if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;dr.x=e.clientX;dr.y=e.clientY;dirty=2;
  if(cur.n==='hero'){if(hold<=0)prog=clamp(prog+dx/W*1.1,0,1)}
  else if(cur.n==='cube'){cube.rotation.y+=dx*.01;if(e.pointerType==='mouse')cube.rotation.x=clamp(cube.rotation.x+dy*.01,-1.4,1.4)}
  else if(cur.n==='tft'){tft.rotation.y+=dx*.01}else if(cur.n==='rings')ring.rotation.y+=dx*.012;else if(cur.n==='cake')cake.rotation.y+=dx*.01;else if(cur.n==='scent')scent.rotation.y+=dx*.01});
@@ -395,8 +427,10 @@ $('weld').onclick=()=>{boost=2.6};
 addEventListener('scroll',()=>dirty=2,{passive:true});addEventListener('click',()=>dirty=240);addEventListener('input',()=>dirty=2);
 
 let lastJ=0,t0=performance.now();
-function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-t0)/1000),t=now/1000;t0=now;if(document.hidden)return;if(still&&dirty--<=0){dirty=0;return}
- aim(dt);const n=cur.n;
+function frame(now){requestAnimationFrame(frame);const ms=now-t0,dt=Math.min(.05,ms/1000),t=now/1000;t0=now;if(document.hidden)return;if(still&&dirty--<=0){dirty=0;return}
+ const hid=scrollY>=skip[0]&&scrollY+Hh<=skip[1];if(hid)first=true;aim(dt);const n=cur.n;
+ if(hid)return; // the skills section hides the whole scene
+ pace(ms);bead.visible=hot.visible=cp.x<30;done.forEach((m,i)=>m.visible=Math.abs(cp.x-(i+1)*GAP)<GAP*1.6);
  if(Math.abs(cp.x)<16)stepWeld(dt,t,true);else arcL.intensity=0;
  rings.forEach((m,i)=>{const d=Math.abs(cp.x-(K['j'+(i+1)][0].x));m.material.opacity=clamp(1.15-d/4,0,1)*(still?.9:.8+.2*Math.sin(t*3))});
  const j=n[0]==='j'?+n[1]:0;if(j&&j!==lastJ&&!still)for(let i=0;i<110;i++){const a=rnd(-.4,2.6);emit(V(j*GAP,Math.cos(a)*r,Math.sin(a)*r),V(rnd(-3,3),Math.cos(a)*3+rnd(0,3),Math.sin(a)*rnd(1,4)),i%3?'#ffb060':'#ffffff',rnd(.5,1.4),7,rnd(.02,.055))}
